@@ -1,0 +1,49 @@
+seed: 42
+
+paths:
+  raw_data: "data/raw/household_power_consumption.txt"
+  processed_data: "data/processed/daily_consumption.csv"
+  outputs_figures: "outputs/figures"
+  outputs_tables: "outputs/tables"
+  outputs_models: "outputs/models"
+
+preprocessing:
+  resample_freq: "D"
+  interpolation_method: "time"
+
+clustering:
+  n_clusters: 3
+  n_init: 10
+  k_range: [2, 8]
+  features:
+    - Global_active_power
+    - Global_reactive_power
+    - Voltage
+    - Global_intensity
+    - Sub_metering_1
+    - Sub_metering_2
+    - Sub_metering_3
+
+association:
+  peak_hour_start: 17
+  peak_hour_end: 22
+  min_support: 0.1
+  min_confidence: 0.5
+  min_lift: 1.0
+
+anomaly:
+  contamination: 0.03
+  n_estimators: 200
+  features:
+    - Global_active_power
+    - Global_intensity
+    - Sub_metering_1
+    - Sub_metering_2
+    - Sub_metering_3
+
+forecasting:
+  target: "Global_active_power"
+  split_date: "2009-01-01"
+  hw_seasonal_periods: 7
+  sarima_order: [1, 1, 1]
+  sarima_seasonal_order: [1, 0, 1, 7]

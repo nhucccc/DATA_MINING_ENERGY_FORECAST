@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+
+# Môi trường
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dữ liệu thô (quá lớn để commit)
+data/raw/
+
+# Outputs (tạo lại được bằng pipeline)
+outputs/figures/
+outputs/models/
+outputs/tables/
+outputs/reports/*.ipynb
+
+# OS
+.DS_Store
+Thumbs.db
